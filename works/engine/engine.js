@@ -332,7 +332,7 @@ self.EngineStage = async function (root, { base = '', title } = {}) {
   const free = { t: 0, b: 0 }; let W = 0, HH = 0, dpr = Math.min(devicePixelRatio || 1, phone ? 1.6 : 1.75), slow = 0, asp = 1;
   function size(force) {
     const w = view.clientWidth, h = view.clientHeight; if (!w || !h || (!force && w === W && h === HH)) return; W = w; HH = h; asp = w / h; gl.setPixelRatio(1); const pw = Math.round(w * dpr), ph = Math.round(h * dpr); gl.setSize(pw, ph, false); main.setSize(pw, ph); gb.setSize(pw, ph); reflRT.setSize(Math.max(8, pw >> (phone ? 2 : 1)), Math.max(8, ph >> (phone ? 2 : 1)));
-    let a = pw, b = ph; for (const m of mips) { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); m.setSize(a, b) } fin.uniforms.uPx.value.set(1 / pw, 1 / ph); free.t = asp < .9 ? 190 : 62; free.b = 84; arrange(w - 24, h - free.t - free.b); dims.setAttribute('viewBox', `0 0 ${w} ${h}`) }
+    let a = pw, b = ph; for (const m of mips) { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); m.setSize(a, b) } fin.uniforms.uPx.value.set(1 / pw, 1 / ph); free.t = asp < 1.5 ? 200 : 82; free.b = 84; arrange(w - 24, h - free.t - free.b); dims.setAttribute('viewBox', `0 0 ${w} ${h}`) }
 
   /* ---------- camera: target, two angles, height of the picture at the target, lens */
   const rad = Math.PI / 180, key = (p, t, y, e, h, f, sx = 0, sy = 0) => [p, [...t, y * rad, e * rad, Math.log(h), Math.log(Math.tan(f * rad / 2)), sx, sy]];
