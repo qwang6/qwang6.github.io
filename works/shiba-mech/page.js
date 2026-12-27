@@ -15,9 +15,9 @@ Site.page('shiba-mech', {
 #sm-parts figure{position:relative;overflow:hidden;background:#17181b}#sm-parts .t{grid-row:span 2}
 #sm-parts img{width:100%;height:100%;object-fit:cover}
 #sm-parts figcaption{position:absolute;inset:auto 0 0;padding:52px 20px 14px;font-weight:550;line-height:1.4;background:linear-gradient(#0a0b0d00,#0a0b0de6)}
-#sm-real{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--paper);color:var(--pen)}
+#sm-real{display:grid;grid-template-columns:repeat(2,minmax(0,1.12fr)) minmax(0,1fr);gap:3px}
 #sm-real img{display:block;width:100%;height:auto}
-#sm-real>div{align-self:center;padding:clamp(40px,6vw,92px) var(--pad)}
+#sm-real>div{align-self:center;padding:clamp(40px,4vw,72px) clamp(20px,2.8vw,48px)}
 #sm-real p{font-size:clamp(17px,1.35vw,20px);line-height:1.5;max-width:32em;margin-top:18px;text-wrap:pretty}
 #sm-num{background:#2443b8;color:#fff}
 #sm-num dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:clamp(28px,4vw,52px) 0 clamp(26px,3.4vw,44px)}
@@ -30,13 +30,14 @@ Site.page('shiba-mech', {
 #sm-bad>div{padding:clamp(40px,6vw,92px) var(--pad)}
 #sm-bad h3{font-size:clamp(21px,1.8vw,27px);font-weight:700;line-height:1.25;margin:clamp(24px,2.6vw,38px) 0 6px}
 @media(max-width:820px){#sm-parts{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}#sm-parts .t{grid-row:auto}#sm-parts figure{aspect-ratio:3/4}#sm-parts figure:not(.t){grid-column:1/-1;aspect-ratio:4/3}#sm-parts .t{order:-1}#sm-parts figcaption{padding-inline:14px;font-size:15.5px}
-#sm-num dl{grid-template-columns:repeat(2,minmax(0,1fr))}#sm-num .two,#sm-real,#sm-bad{grid-template-columns:minmax(0,1fr)}#sm-bad>img{max-height:80vw}#sm-tag{top:auto;left:auto;right:var(--pad);bottom:clamp(24px,4.4vh,48px);max-width:calc(100% - 2*var(--pad) - 172px);font-size:15px}}
+#sm-num dl{grid-template-columns:repeat(2,minmax(0,1fr))}#sm-num .two,#sm-bad{grid-template-columns:minmax(0,1fr)}#sm-real{grid-template-columns:repeat(2,minmax(0,1fr))}#sm-real>div{grid-column:1/-1;padding-inline:var(--pad)}#sm-bad>img{max-height:80vw}#sm-tag{top:auto;left:auto;right:var(--pad);bottom:clamp(24px,4.4vh,48px);max-width:calc(100% - 2*var(--pad) - 172px);font-size:15px}}
 </style>
 <section class="cover" id="sm-stage" style="--k:#5b7dff;--at:50% 40%"><picture><source media="(max-aspect-ratio:4/5)" srcset="${D}cover-tall.jpg"><img src="${D}cover.jpg" alt="A Shiba dog in the open cockpit of a white, orange and blue mech, standing on the moon"></picture>
   <div id="sm-tag" class="hint" role="status" hidden></div>
   <div class="cap"><h1>Shiba mech</h1><div><p>A Shiba at the controls of a moon-walking mech. It is 20 cm tall and made of 87 printed parts, with shoulders that turn.</p><div class="act"><button type="button" class="go" id="sm-open" aria-pressed="false" hidden>Take it apart</button></div></div></div></section>
-<section id="sm-real"><img src="${I}finished.jpg" width="1500" height="1770" alt="The finished printed figure on a desk: a Shiba in a white, orange and blue mech, standing on a black moon base with small crystals and a flag" loading="lazy">
-  <div><h2>The real one</h2><p>Printed, glued together and standing on a desk in December 2026. There is no paint on it: every color is the color of the plastic.</p><p>The picture at the top of this page is the 3D model. This is a photo.</p></div></section>
+<section id="sm-real"><img src="${I}finished-front.jpg" width="1400" height="1950" alt="The finished printed figure from the front: a Shiba at the controls of a white, orange and blue mech, on a black moon base with small crystals and a flag" loading="lazy">
+  <img src="${I}finished-side.jpg" width="1400" height="1950" alt="The same figure from the side, one arm turned forward, with the rocket pack and its orange fins on its back" loading="lazy">
+  <div><h2>The real one</h2><p>Printed, glued together and standing on a desk in December 2026. There is no paint on it: every color is the color of the plastic.</p><p>The picture at the top of this page is the 3D model. These are photos.</p></div></section>
 <div id="sm-parts">
   <figure class="t"><img src="${I}white.jpg" alt="White printed parts laid out on a wooden table below the black moon base" loading="lazy"><figcaption>27 white parts, with the moon base at the top</figcaption></figure>
   <figure><img src="${I}black.jpg" alt="Black printed parts: cockpit, hips, arms, hoses, knee joints and small studs" loading="lazy"><figcaption>30 black parts. The arms and fists are PETG, which is tougher.</figcaption></figure>
