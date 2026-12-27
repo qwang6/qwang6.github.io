@@ -20,6 +20,12 @@ self.WORKS = [
     cover: { still: 'works/engine/cover.jpg', stillBig: 'works/engine/cover-4k.jpg', loop: 'works/engine/cover.mp4', big: 'works/engine/cover-4k.mp4', tallStill: 'works/engine/cover-tall.jpg', tallLoop: 'works/engine/cover-tall.mp4' },
   },
   {
+    id: 'shiba-mech', kind: 'prints', title: 'Shiba mech',
+    line: 'A Shiba at the controls of a moon-walking mech. 87 printed parts, each in a single color.',
+    go: 'Take it apart', color: '#5b7dff',
+    cover: { still: 'works/shiba-mech/cover.jpg', tallStill: 'works/shiba-mech/cover-tall.jpg', at: '50% 40%' },
+  },
+  {
     id: 'kenroku-en', kind: 'places', title: 'Kenroku-en',
     line: 'A garden in Kanazawa, Japan, on a clear November morning. Walk around the pond and over both bridges.',
     go: 'Walk in', color: '#e2633a',
