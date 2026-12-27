@@ -1,140 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Eric’s work</title>
-<meta name="claude:search" content="Eric’s portfolio of 3D work, 3D prints, animation and film. The home page shows each work full screen with a moving picture: a fictional jet engine that can be lit, taken apart into 220 parts and cut open; a 3D-printed figure of a Shiba dog piloting a mech, in 87 parts; a walkable 3D recreation of Kenroku-en garden in Kanazawa; and a ten-second rendered film of the engine starting up. Every work is on the Work page, with search and filters by kind and year. Dark, full-bleed, large type.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* One family, Archivo, used wide for names and narrow for readouts. The colour comes from the works. */
-@font-face{font-family:Archivo;src:url(font/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:dark;--bg:#0a0b0d;--ink:#f3f1ec;--dim:#b6b8be;--paper:#dcdddb;--pen:#17181b;--c:#f5a21b;--pad:max(4vw,18px);--bar:68px}
-*{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-img,video{display:block;max-width:100%}
-h1,h2,h3,p,dl,dd,figure,ol{margin:0}
-h1,h2{font-weight:750;font-stretch:112%;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
-h2{font-size:clamp(32px,4.4vw,56px)}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--c);outline-offset:3px}
-.band{padding:clamp(60px,8vw,120px) var(--pad)}
-.num{font-weight:700;font-stretch:80%;font-variant-numeric:tabular-nums}
-[hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-main:focus{outline:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<script type="importmap">{"imports":{"three":"./works/kenroku-en/lib/three.min.js"}}</script>
-</head>
-<body>
-
-<style>
-#top{position:fixed;z-index:6;inset:0 0 auto;height:var(--bar);transition:background .25s;display:flex;align-items:center;gap:clamp(18px,2.6vw,38px);padding:0 var(--pad);text-shadow:0 1px 10px #000b}
-#top.bar{background:var(--bg);box-shadow:0 1px #ffffff1f;text-shadow:none}
-#top a{padding:11px 0;text-decoration:none;font-weight:550;white-space:nowrap}
-#top a:hover,#top a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
-#top .me{font-weight:800;font-stretch:118%;font-size:22px;letter-spacing:-.02em;text-decoration:none}
-#top .in{margin-right:auto;display:flex;align-items:center;gap:.5em;overflow:hidden}
-#top .in a:last-child:not(.me)::before{content:"/";display:inline-block;margin-right:.5em;color:#ffffff80}
-#top .num{display:inline-block;margin-left:.32em;color:var(--dim);font-weight:600}
-#seek{width:48px;height:48px;margin-right:-13px;display:grid;place-items:center;border-radius:50%}@media(hover:hover){#seek:hover{background:#ffffff1f}}
-#seek svg,#find svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}#seek svg{width:22px;filter:drop-shadow(0 1px 5px #000a)}
-@media(max-width:560px){:root{--bar:64px}#top{gap:15px;font-size:15.5px}#top .me{font-size:20px}}
-
-/* a work, filling the window: its moving picture, its name, what it is */
-.cover{position:relative;height:100svh;min-height:460px;overflow:hidden;background:#101215;isolation:isolate}
-.cover+.cover{margin-top:3px}
-.cover img,.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
-.cover video{opacity:0;transition:opacity .9s}.cover video.on{opacity:1}
-.cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#0a0b0db0,#0a0b0d00 20%,#0a0b0d00 48%,#0a0b0de0)}
-.cap{position:absolute;z-index:2;inset:auto var(--pad) clamp(24px,4.4vh,48px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px 5vw}
-.cap h2,.cap h1{font-size:clamp(54px,11.2vw,196px);font-stretch:116%;letter-spacing:-.045em;line-height:.86;margin-left:-.05em;flex:none;white-space:nowrap;text-shadow:0 2px 40px #0008}
-.cap h2.long{flex:0 1 auto;font-size:clamp(40px,calc(112vw / var(--n)),196px);white-space:normal;text-wrap:balance;line-height:.94}
-.cap h2 a{text-decoration:none}
-.cap h2 a::after{content:"";position:absolute;inset:-100vh -50vw -10vh;z-index:-1}
-.cap>div{width:min(25em,100%)}
-.cap p{text-shadow:0 1px 14px #000;font-size:clamp(16px,1.25vw,20px);line-height:1.45;text-wrap:pretty}
-.act{display:flex;align-items:center;gap:10px;margin-top:16px}
-.go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:26px;background:var(--ink);color:#0a0b0d;font-weight:650;transition:background .25s;text-decoration:none}
-.cover:hover .go,.go:hover{background:var(--k,var(--c))}
-.pp{position:relative;width:48px;height:48px;border-radius:50%;background:#0a0b0d8c;box-shadow:inset 0 0 0 1.5px #f3f1ec80}
-.pp:hover{background:#0a0b0d}
-.pp::before{content:"";position:absolute;inset:16px 17px;border:solid var(--ink);border-width:0 4.5px}
-.pp.off::before{inset:15px 14px 15px 19px;border:0;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
-@media(max-width:820px){.cap{display:block}.cap h2,.cap h1{font-size:min(14.8vw,104px);margin-bottom:16px}.cap h2.long{font-size:clamp(34px,calc(146vw / var(--n)),104px)}}
-@media(max-height:560px){.cap h2,.cap h1{font-size:min(11vw,84px)}.cover{min-height:320px}}
-</style>
-<nav id="top" aria-label="Main"></nav>
-<main id="main" tabindex="-1">
-  <div id="home">
-    <div id="covers"></div>
-<style>
-#kinds{padding-top:clamp(48px,6vw,100px)}
-#kinds a{display:flex;align-items:center;gap:.22em;height:clamp(80px,9.6vw,184px);padding-left:var(--pad);font-size:clamp(34px,6.4vw,122px);font-weight:750;font-stretch:114%;letter-spacing:-.04em;line-height:1;white-space:nowrap;text-decoration:none;box-shadow:0 1px #ffffff26 inset;transition:background .2s,color .2s}
-#kinds a:hover,#kinds a:focus-visible{background:var(--k);color:#0a0b0d;outline:none}
-#kinds .num{font-size:max(17px,.34em);letter-spacing:0;color:var(--dim);transform:translateY(-.7em)}#kinds a:hover .num,#kinds a:focus-visible .num{color:inherit}
-#kinds .pics{margin-left:auto;display:flex;gap:3px;height:100%;padding-top:1px}#kinds img{height:100%;width:auto;aspect-ratio:3/2;object-fit:cover}
-@media(max-width:820px){#kinds img+img{display:none}}
-#about{background:var(--c);color:#14110a;min-height:calc(100svh - 70px);display:flex;align-items:center}
-#about p{max-width:21em;font-size:clamp(27px,4.3vw,104px);font-weight:600;font-stretch:104%;letter-spacing:-.02em;line-height:1.14;text-wrap:pretty}
-footer{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;padding:22px var(--pad);color:var(--dim);font-size:15px}
-.next .cover,.cover.next{height:min(72svh,46vw);min-height:380px}
-</style>
-    <section id="kinds" aria-label="All work, by kind"></section>
-    <section class="band" id="about" aria-label="About"><p>I’m Eric, a software engineer in the San Francisco Bay Area. This is where I put the things I make: machines you can take apart, places you can walk around in, short films, and things that come out of my 3D printer.</p></section>
-  </div>
-<style>
-/* the Work page: one search line, kinds, years, then every work as pictures or as a list */
-#index{padding-top:var(--bar);min-height:100svh}
-#find{display:flex;align-items:center;gap:.2em;padding:clamp(14px,2.6vw,44px) var(--pad) clamp(12px,1.5vw,24px);font-size:clamp(34px,7vw,132px);font-weight:750;font-stretch:112%;letter-spacing:-.04em;line-height:1}
-#q{flex:1;width:0;font:inherit;font-stretch:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-bottom:3px solid #ffffff47;border-radius:0;padding:.1em 0 .16em;outline:none;caret-color:var(--c);-webkit-appearance:none;appearance:none}
-#q:focus{border-color:var(--c)}#q::placeholder{color:#8d9098;opacity:1}#q::-webkit-search-cancel-button{display:none}
-#clear{flex:none;font-size:17px;font-weight:600;font-stretch:100%;letter-spacing:0;min-height:48px;padding:0 20px;border-radius:26px;box-shadow:inset 0 0 0 1.5px #f3f1ec80}#clear:hover{background:var(--ink);color:#0a0b0d}
-#tools{position:sticky;z-index:5;top:var(--bar);display:flex;align-items:center;gap:0 34px;padding:4px var(--pad);background:var(--bg)}
-#by-kind{flex:1;display:flex;flex-wrap:wrap;gap:0 26px}
-#by-kind a,#as button{padding:10px 0;font-weight:550;white-space:nowrap;text-decoration:none;color:#d3d5da}
-#by-kind a:hover,#as button:hover{color:#fff}
-#by-kind a[aria-current],#as [aria-pressed=true]{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-color:var(--c)}
-#by-kind .num{display:inline-block;margin-left:.36em;color:var(--dim)}#by-kind .none{opacity:.55}
-#as{display:flex;gap:20px}
-#by-year{font:inherit;font-weight:550;color:inherit;background:#17191d;border:0;border-radius:24px;min-height:44px;padding:0 14px;margin-right:-6px;cursor:pointer}
-#out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(280px,17vw)),1fr));gap:3px}
-#out.few{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(300px,30vw)),1fr))}
-#out h2{grid-column:1/-1;display:flex;align-items:baseline;gap:.3em;padding:clamp(26px,3vw,46px) var(--pad) 12px;font-size:clamp(32px,3.6vw,64px);font-stretch:80%;letter-spacing:-.01em}#out h2:first-child{padding-top:14px}#out h2 small{font-size:.5em;font-weight:600;color:var(--dim)}
-.card{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;background:#17191d;text-decoration:none;content-visibility:auto}
-.card img{width:100%;height:100%;object-fit:cover}
-.card .t{position:absolute;inset:auto 0 0;display:flex;align-items:baseline;align-items:last baseline;justify-content:space-between;gap:16px;padding:56px 18px 14px;background:linear-gradient(#0a0b0d00,#0a0b0de6)}
-.card b{font-size:clamp(19px,1.5vw,30px);font-weight:700;font-stretch:108%;letter-spacing:-.01em;line-height:1.15}
-.card .k,.card .y{flex:none;font-size:15px;color:#d3d5da;white-space:nowrap}.card .y{display:none}
-.card::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--k);transform:scaleX(0);transform-origin:0 0;transition:transform .22s}
-.card:hover::after,.card:focus-visible::after{transform:none}.card:focus-visible{outline-offset:-4px}
-#none{grid-column:1/-1;padding:clamp(30px,5vw,80px) var(--pad) 0;font-size:clamp(20px,2vw,28px)}#none a{display:inline-block;padding:10px 0}
-#peek{display:none}
-#res.list{display:grid;grid-template-columns:minmax(0,1fr) 34vw;gap:4vw;padding:0 0 60px var(--pad)}
-.list #out{display:block}.list #out h2{padding-inline:0}
-.list .card{aspect-ratio:auto;overflow:visible;background:none;box-shadow:0 -1px #ffffff26;contain-intrinsic-size:auto 58px}
-.list .card img{display:none}.list .card .t{position:static;display:grid;grid-template-columns:minmax(0,1fr) 7em 3em;padding:13px 0;background:none}.list .card .y{display:block;text-align:right}
-.list .card b{font-size:clamp(20px,1.8vw,32px)}.list .card::after{height:3px;bottom:-1px}
-.list #peek{display:block;position:sticky;top:calc(var(--bar) + 70px);align-self:start;margin-top:14px}#peek img{width:100%;aspect-ratio:3/2;object-fit:cover}#peek p{margin:14px var(--pad) 0 0;color:var(--dim);line-height:1.5;text-wrap:pretty}
-.more{display:flex;flex-wrap:wrap;gap:0 34px;padding:18px var(--pad);font-weight:550}.more a{padding:10px 0;text-underline-offset:6px}
-@media(max-width:820px){#tools{flex-wrap:wrap;padding-bottom:6px}#by-kind{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}#by-kind::-webkit-scrollbar{display:none}#by-kind a{flex:none}#as{margin-left:auto}#by-year{margin:0}#clear{padding:0 15px;font-size:15.5px}
-#out{grid-template-columns:repeat(2,minmax(0,1fr))}#out.few{grid-template-columns:minmax(0,1fr)}.card .t{padding:40px 12px 10px}#out:not(.few) .card .k{display:none}#out:not(.few) .card b{font-size:16.5px}
-#res.list{display:block;padding-inline:var(--pad)}.list #peek{display:none}.list #out .card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;padding:8px 0}.list .card img{display:block;height:56px}.list .card .t{padding:0;grid-template-columns:minmax(0,1fr) auto}.list .card .k{display:none}.list #out .card b{font-size:18px}}
-</style>
-  <div id="index" hidden>
-    <h1 class="sr">Work</h1>
-    <form id="find" role="search"><input id="q" type="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search the works" aria-controls="out"><button type="button" id="clear" hidden>Clear</button></form>
-    <div id="tools"><nav id="by-kind" aria-label="Kind of work"></nav><select id="by-year" aria-label="Year"></select><div id="as" role="group" aria-label="Show as"><button type="button" data-v="pictures">Pictures</button><button type="button" data-v="list">List</button></div></div>
-    <p class="sr" id="found" role="status"></p>
-    <div id="res"><div id="out"></div><aside id="peek" aria-hidden="true"><img alt=""><p></p></aside></div>
-  </div>
-</main>
-<footer><span>Eric, 2026</span><span>Made with Claude</span></footer>
-
-<script src="works.js"></script>
-<script src="site.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ERIC WANG — Visual Lab · 3D Worlds, AI Cinema &amp; Fabrication</title>
+    <meta name="description" content="Work by Eric Wang: machines you can take apart, places you can walk through, short AI films and 3D prints." />
+    <link rel="canonical" href="https://qwang6.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://qwang6.github.io/" />
+    <meta property="og:title" content="ERIC WANG — Visual Lab · 3D Worlds, AI Cinema &amp; Fabrication" />
+    <meta property="og:description" content="Work by Eric Wang: machines you can take apart, places you can walk through, short AI films and 3D prints." />
+    <meta property="og:image" content="https://qwang6.github.io/media/img/xf35t_afterburner.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080B'/%3E%3Cpath d='M8 22L16 8l8 14-8-4.5L8 22z' fill='%23F5A642'/%3E%3Ccircle cx='16' cy='15' r='2' fill='%2338BDF8'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-C-UG7JMb.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/router-CrfKQVCa.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-B6F7te5A.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DSGI5klP.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

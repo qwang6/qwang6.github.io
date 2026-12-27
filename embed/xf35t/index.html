@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XF-35T Valkyrie — Twin TF-X350 Macro &amp; 5th-Gen Stealth Fighter Showcase</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 30,26 16,20 2,26' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.min.js",
+      "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js",
+      "three/addons/loaders/GLTFLoader.js": "./vendor/GLTFLoader.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="viewport"></canvas>
+
+  <div id="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-kicker">SKUNK-CLASS AEROSPACE LOOKDEV · TWIN TF-X350</div>
+      <div class="loading-title">XF-35T VALKYRIE</div>
+      <div class="loading-bar-wrap"><div id="loading-bar"></div></div>
+      <div id="loading-status">Initializing Hangar WebGL2 Pipeline...</div>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="hud-topbar">
+    <div class="brand-block">
+      <div class="brand-kicker">HANGAR BAY 07 · TWIN TF-X350 MACRO &amp; 5TH-GEN STEALTH FIGHTER</div>
+      <div class="brand-row">
+        <h1>XF-35T VALKYRIE</h1>
+        <span id="status-pill" class="pill">IDLE · DRY</span>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <button id="btn-cinematic-tour" class="act-btn primary-cta">▶ Cinematic tour (with sound)</button>
+      <button id="btn-audio-toggle" class="act-btn active" title="Toggle Procedural Twin-Jet Audio">🔊 Sound on</button>
+      <div class="seg-group" id="view-mode-group">
+        <button class="seg-btn active" data-mode="pbr">PBR Hangar</button>
+        <button class="seg-btn" data-mode="blueprint">Blueprint</button>
+        <button class="seg-btn" data-mode="colorcode">Color-Code</button>
+      </div>
+      <button id="btn-open-bays" class="act-btn active">Close Engine Bays</button>
+      <button id="btn-explode" class="act-btn">Explode View</button>
+      <button id="btn-gear" class="act-btn active">Gear Down</button>
+      <button id="btn-reset" class="act-btn">Engine Macro</button>
+    </div>
+  </header>
+
+  <!-- Telemetry Strip -->
+  <section class="telemetry-strip">
+    <div class="tele-card">
+      <span class="tele-label">TWIN TF-X350 PROPULSION</span>
+      <span id="tele-n2" class="tele-val">2 × 22.0% · 3,420 RPM</span>
+    </div>
+    <div class="tele-card">
+      <span class="tele-label">VECTORING NOZZLES (L / R)</span>
+      <span id="tele-nozzle" class="tele-val">22% CONVERGED · SYNC</span>
+    </div>
+    <div class="tele-card">
+      <span class="tele-label">AFTERBURNER REGIME</span>
+      <span id="tele-ab" class="tele-val">DRY · 538 °C</span>
+    </div>
+    <div class="tele-card">
+      <span class="tele-label">AIRFRAME &amp; TWIN ENGINES</span>
+      <span id="tele-geom" class="tele-val">69 PARTS · 15.67m × 11.50m</span>
+    </div>
+  </section>
+
+  <!-- Left Controls Dock -->
+  <aside class="hud-dock-left">
+    <div class="panel-card">
+      <div class="panel-head">
+        <span>TWIN THROTTLE QUADRANT</span>
+        <span id="ab-badge" class="badge">IDLE · DRY</span>
+      </div>
+      <div class="slider-row">
+        <label for="rpm-slider">TWIN N2 THROTTLE</label>
+        <span id="rpm-readout" class="accent-num">22%</span>
+      </div>
+      <input id="rpm-slider" type="range" min="0" max="100" step="1" value="22" />
+      <div class="preset-row">
+        <button class="mini-btn" data-rpm="18">IDLE</button>
+        <button class="mini-btn" data-rpm="45">MIL</button>
+        <button class="mini-btn" data-rpm="76">AB 76%</button>
+        <button class="mini-btn" data-rpm="100">MAX AB</button>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-head">
+        <span>MAINTENANCE &amp; KINEMATICS</span>
+        <span id="explode-readout" class="accent-num">0%</span>
+      </div>
+      <input id="explode-slider" type="range" min="0" max="100" step="1" value="0" />
+      <div class="cam-label">1. ENGINE MACRO → 2. FULL AIRCRAFT</div>
+      <div class="cam-grid" id="cam-presets">
+        <button class="mini-btn active" data-cam="engine_macro">Engine bay</button>
+        <button class="mini-btn" data-cam="nozzle_macro">Nozzles</button>
+        <button class="mini-btn" data-cam="front_3q">Aircraft 3/4</button>
+        <button class="mini-btn" data-cam="rear_ab">Rear, afterburners</button>
+        <button class="mini-btn" data-cam="cockpit">Nose and cockpit</button>
+        <button class="mini-btn" data-cam="gear_macro">Landing gear</button>
+        <button class="mini-btn" data-cam="top">Top</button>
+        <button class="mini-btn" data-cam="side">Side</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Selected Part Inspector -->
+  <aside id="part-inspector" class="hidden">
+    <div class="insp-head">
+      <span id="insp-sec" class="badge">F50</span>
+      <button id="insp-close">×</button>
+    </div>
+    <div id="insp-name" class="insp-title">ENG_L_SM_10_Compressor_Casing</div>
+    <div id="insp-desc" class="insp-body"></div>
+  </aside>
+
+  <!-- Cinema Letterbox & Director Timeline Overlay -->
+  <div id="cinema-bar-top" class="cinema-letterbox top"></div>
+  <div id="cinema-bar-bottom" class="cinema-letterbox bottom"></div>
+  <div id="cinema-hud" class="cinema-hud hidden">
+    <div class="cinema-meta">
+      <span id="cinema-act-badge" class="badge afterburner">ACT I</span>
+      <span id="cinema-caption" class="cinema-caption">TWIN TF-X350 ENGINE BAY MACRO</span>
+      <span id="cinema-time" class="cinema-time">00.0s / 20.0s</span>
+    </div>
+    <div class="cinema-track" id="cinema-track">
+      <div class="cinema-fill" id="cinema-fill"></div>
+    </div>
+    <div class="cinema-actions">
+      <button id="btn-cinema-pause" class="mini-btn">⏸ Pause</button>
+      <button id="btn-cinema-replay" class="mini-btn">↻ Replay</button>
+      <button id="btn-cinema-exit" class="mini-btn">✕ Exit tour</button>
+    </div>
+  </div>
+
+  <footer class="hud-footer">
+    <span>Orbit: Left Drag · Pan: Right Drag · Zoom: Wheel · Shift+Wheel: Twin Throttle · Click Part: Inspect</span>
+    <span>XF-35T VALKYRIE · 2× TF-X350 AUGMENTED TURBOFANS · 4K HAVE GLASS V · WEBGL2</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

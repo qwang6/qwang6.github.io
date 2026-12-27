@@ -1,0 +1,238 @@
+{
+ "designation": "XF-35T Valkyrie",
+ "sections": [
+  {
+   "id": "F10",
+   "name": "Fuselage & Twin Bays",
+   "module": "parts/f10_fuselage.py",
+   "color_code": [
+    0.28,
+    0.42,
+    0.62
+   ],
+   "parts": [
+    {
+     "name": "SM_F10_Fuselage_Body",
+     "explode_vec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "desc": "Chined stealth blended wing-body fuselage with radome and twin engine nacelle humps"
+    },
+    {
+     "name": "SM_F12_Engine_Bay_Structure",
+     "explode_vec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "desc": "Ribbed titanium twin-engine structural bay, solid forward firewall bulkhead, and central keel"
+    },
+    {
+     "name": "SM_F15_Dorsal_Door_L",
+     "explode_vec": [
+      -0.65,
+      0.35,
+      2.55
+     ],
+     "bay_hinge_pitch_rad": 1.15,
+     "desc": "Forward-hinged clamshell sawtooth stealth dorsal maintenance cowl over Starboard (+Y) TF-X350 engine"
+    },
+    {
+     "name": "SM_F15_Dorsal_Door_R",
+     "explode_vec": [
+      -0.65,
+      -0.35,
+      2.55
+     ],
+     "bay_hinge_pitch_rad": 1.15,
+     "desc": "Forward-hinged clamshell sawtooth stealth dorsal maintenance cowl over Port (-Y) TF-X350 engine"
+    },
+    {
+     "name": "SM_F16_Weapons_Bay_Doors",
+     "explode_vec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "desc": "Ventral sawtooth internal weapons bay doors and stealth belly fairing"
+    },
+    {
+     "name": "SM_F18_Aft_Nozzle_Shrouds",
+     "explode_vec": [
+      1.35,
+      0.0,
+      0.0
+     ],
+     "desc": "Serrated stealth heat-tinted titanium aft nozzle shrouds and central tail stinger"
+    }
+   ]
+  },
+  {
+   "id": "F20",
+   "name": "Intakes & Cockpit",
+   "module": "parts/f20_intakes_cockpit.py",
+   "color_code": [
+    0.82,
+    0.62,
+    0.22
+   ],
+   "parts": [
+    {
+     "name": "SM_F20_Stealth_Intakes",
+     "explode_vec": [
+      -0.85,
+      0.0,
+      0.0
+     ],
+     "desc": "Twin forward-swept stealth caret/DSI intakes with compression diverter bumps and curved S-ducts"
+    },
+    {
+     "name": "SM_F25_Stealth_Canopy",
+     "explode_vec": [
+      -0.35,
+      0.0,
+      1.8
+     ],
+     "desc": "Frameless one-piece blown bubble canopy with gold-amber ITO stealth metallic tint"
+    },
+    {
+     "name": "SM_F26_Cockpit_Interior",
+     "explode_vec": [
+      -0.35,
+      0.0,
+      0.9
+     ],
+     "desc": "Detailed pilot cockpit tub, angled ejection seat, panoramic glass MFD, side-stick, and HUD combiner"
+    }
+   ]
+  },
+  {
+   "id": "F30",
+   "name": "Wings & Empennage",
+   "module": "parts/f30_wings_tails.py",
+   "color_code": [
+    0.24,
+    0.66,
+    0.56
+   ],
+   "parts": [
+    {
+     "name": "SM_F30_Main_Wings",
+     "explode_vec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "desc": "Supersonic diamond-airfoil trapezoidal stealth main wings (36 deg LE / -14 deg TE alignment)"
+    },
+    {
+     "name": "SM_F32_Control_Surfaces",
+     "explode_vec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "desc": "Articulated leading-edge flaps, trailing-edge flaperons, and clipped stealth wingtip nav pods"
+    },
+    {
+     "name": "SM_F35_Stab_L",
+     "explode_vec": [
+      1.45,
+      1.35,
+      0.25
+     ],
+     "desc": "Starboard (+Y) all-moving trapezoidal stealth horizontal tailplane"
+    },
+    {
+     "name": "SM_F35_Stab_R",
+     "explode_vec": [
+      1.45,
+      -1.35,
+      0.25
+     ],
+     "desc": "Port (-Y) all-moving trapezoidal stealth horizontal tailplane"
+    },
+    {
+     "name": "SM_F40_Vertical_Tails",
+     "explode_vec": [
+      0.45,
+      0.0,
+      1.05
+     ],
+     "desc": "30-degree outward-canted twin stealth vertical stabilizers with rudder seams and tip RWR caps"
+    }
+   ]
+  },
+  {
+   "id": "F40",
+   "name": "Landing Gear & Sensors",
+   "module": "parts/f40_gear_details.py",
+   "color_code": [
+    0.68,
+    0.42,
+    0.78
+   ],
+   "parts": [
+    {
+     "name": "SM_F50_Stealth_Sensors",
+     "explode_vec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "desc": "Under-chin faceted sapphire EOTS targeting turret, dorsal refueling slipway, DAS apertures, and pitot sensors"
+    },
+    {
+     "name": "SM_F60_Nose_Landing_Gear",
+     "explode_vec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "desc": "Heavy nose gear strut with chrome oleo piston, torque link, LED taxi lamp, dark titanium hub, rubber tire, and beveled bay door"
+    },
+    {
+     "name": "SM_F62_Main_Landing_Gear",
+     "explode_vec": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "desc": "Twin heavy main landing gear struts with drag braces, dark forged hubs, carbon brake calipers, grooved tires, and beveled bay doors"
+    }
+   ]
+  },
+  {
+   "id": "F50",
+   "name": "Twin TF-X350 Engines",
+   "module": "parts/f50_twin_engines.py",
+   "color_code": [
+    0.92,
+    0.44,
+    0.18
+   ],
+   "parts": [
+    {
+     "name": "ENG_L_Assembly",
+     "explode_vec": [
+      3.55,
+      1.28,
+      0.0
+     ],
+     "desc": "Starboard (+Y) TF-X350 afterburning turbofan (25 flight parts, 1.24x scale, Converged morph nozzle)"
+    },
+    {
+     "name": "ENG_R_Assembly",
+     "explode_vec": [
+      3.55,
+      -1.28,
+      0.0
+     ],
+     "desc": "Port (-Y) TF-X350 afterburning turbofan (25 flight parts, 1.24x scale, Converged morph nozzle)"
+    }
+   ]
+  }
+ ]
+}
