@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sagrada Família, a walk inside</title><meta name="description" content="Fly around the towers of the Sagrada Família, land on the square, walk in through the Passion door and look up.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#2368b8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l4 30h-8zM7 11l3 20H4zM25 11l3 20h-6z' fill='%23e8b04a'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#fbfaf6;--soft:rgba(251,250,246,.74);--line:rgba(251,250,246,.28);--glass:rgba(18,24,32,.38);--sun:#ffd98a;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html,body{height:100%;overflow:hidden;background:#8fb9dc;color:var(--ink);font:400 14px/1.5 var(--sans);-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#c:active{cursor:grabbing}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:4px}
+.ui{position:fixed;z-index:3;transition:opacity .7s;text-shadow:0 1px 10px rgba(8,14,24,.55)}
+#name{left:max(26px,env(safe-area-inset-left));top:max(22px,env(safe-area-inset-top));pointer-events:none}#name b{display:block;font:400 26px/1.2 var(--serif);letter-spacing:.01em}#name span{font-size:12px;letter-spacing:.08em;color:var(--soft)}
+#tools{right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));display:flex;gap:4px}#tools button{display:flex;align-items:center;gap:7px;height:44px;padding:0 13px;border-radius:22px;font-size:13px;letter-spacing:.05em}#tools button:hover{background:var(--glass)}#tools button[aria-pressed=true]{color:var(--sun)}#tools svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#foot{left:0;right:0;bottom:0;padding:70px 20px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;background:linear-gradient(transparent,rgba(10,16,26,.42))}
+#hint{font-size:12.5px;letter-spacing:.06em;color:var(--soft);text-align:center}
+#places{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none;pointer-events:auto;scroll-snap-type:x proximity}#places::-webkit-scrollbar{display:none}#places button{flex:none;height:44px;padding:0 13px;font:400 16px/44px var(--serif);letter-spacing:.01em;white-space:nowrap;position:relative;color:var(--soft);transition:color .25s;scroll-snap-align:center}#places button::after{content:"";position:absolute;left:13px;right:13px;bottom:8px;height:1px;background:var(--sun);transform:scaleX(0);transition:transform .35s}#places button:hover{color:var(--ink)}#places button:hover::after,#places button:focus-visible::after{transform:scaleX(1)}
+#places button:nth-child(5){margin-left:14px}#places button:nth-child(7){margin-left:14px}
+.quiet #hint{opacity:0;transition:opacity 1s}.touring #foot,.touring #name{opacity:0;pointer-events:none}.touring #places{pointer-events:none}.touring.quiet #tools{opacity:.25}
+#stick{display:none;left:max(24px,env(safe-area-inset-left));bottom:132px;width:104px;height:104px;border-radius:50%;border:1px solid var(--line);background:var(--glass);touch-action:none}#stick i{position:absolute;inset:31px;border-radius:50%;background:var(--soft)}@media(pointer:coarse){body[data-mode=walk]:not(.touring) #stick{display:block}}
+#ring{position:fixed;z-index:2;width:34px;height:14px;margin:-7px 0 0 -17px;border:1.5px solid var(--ink);border-radius:50%;opacity:0;pointer-events:none}#ring.on{animation:r .8s ease-out}@keyframes r{0%{opacity:.95;transform:scale(.4)}100%{opacity:0;transform:scale(1.9)}}
+#veil{position:fixed;inset:0;z-index:2;background:#f4f1e9;opacity:0;pointer-events:none;transition:opacity .42s}#veil.on{opacity:1}
+#load{position:fixed;inset:0;z-index:5;background:#8fb9dc url(data/poster.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end;transition:opacity 1.2s}#load::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0 100%,rgba(8,16,30,.86),rgba(8,16,30,.35) 46%,transparent 70%);z-index:0}
+#load>div{position:relative;z-index:1;padding:0 max(34px,6vw) max(44px,7vh)}#load h1{font:400 clamp(38px,6.4vw,84px)/1.1 var(--serif);letter-spacing:-.01em;text-wrap:balance}#load p{margin:12px 0 26px;color:var(--soft);max-width:34em;font-size:15px}
+#bar{height:2px;max-width:560px;background:var(--line);overflow:hidden}#bar i{display:block;height:100%;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .25s}#pct{margin-top:9px;font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.live #load{pointer-events:none;background:none}.live #load h1,.live #load p{opacity:0;transition:opacity .8s}.live #load::after{opacity:0;transition:opacity 1s}#load.gone{opacity:0}body:not(.live) .ui{opacity:0;pointer-events:none}.live:not(.x) #load>div{padding-bottom:118px}
+@media(max-width:640px){#name b{font-size:18px;line-height:44px}#name{top:max(20px,env(safe-area-inset-top))}#name span{display:none}#tools button span{display:none}#tools button{padding:0 13px}#places button{padding:0 12px;font-size:15px}#places button::after{left:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/postprocessing/Pass.js":"./lib/Pass.js","@sparkjsdev/spark":"./lib/spark.js"}}</script></head>
+<body data-mode="orbit">
+<canvas id="c" aria-label="3D scene of the Sagrada Família"></canvas><div id="veil"></div><div id="ring"></div>
+<div id="load"><div><h1>Sagrada Família</h1><p>Fly around the towers, land on the square, walk in through the door and look up. The whole church has to load first.</p><div id="bar"><i></i></div><div id="pct">Getting ready</div></div></div>
+<div class="ui" id="name"><b>Sagrada Família</b><span>Barcelona, clear sky</span></div>
+<div class="ui" id="tools"><button id="bt" aria-pressed="false" title="Follow the route of the film"><svg viewBox="0 0 18 18"><path d="M5.5 3.4v11.2L14.4 9z"/></svg><span>Tour</span></button><button id="bs" aria-pressed="false" title="Music"><svg viewBox="0 0 18 18"><path d="M7 13.2V4.1l7-1.5v9.1"/><circle cx="5.2" cy="13.2" r="1.9"/><circle cx="12.2" cy="11.7" r="1.9"/></svg><span>Music</span></button><button id="bq"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="2.4"/><path d="M9 2.2v2M9 13.8v2M2.2 9h2M13.8 9h2M4.2 4.2l1.4 1.4M12.4 12.4l1.4 1.4M13.8 4.2l-1.4 1.4M5.6 12.4l-1.4 1.4"/></svg><span>Full detail</span></button><button id="bf" title="Full screen"><svg viewBox="0 0 18 18"><path d="M3 7V3h4M15 7V3h-4M3 11v4h4M15 11v4h-4"/></svg><span>Full screen</span></button></div>
+<div class="ui" id="foot"><div id="hint"></div><nav id="places" aria-label="Places"></nav></div>
+<div class="ui" id="stick" aria-hidden="true"><i></i></div>
+<audio id="music" src="data/music.mp3" loop preload="none"></audio>
+<script type="module" src="app.js"></script>
+</body></html>
