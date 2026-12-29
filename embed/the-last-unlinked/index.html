@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>THE LAST UNLINKED</title>
+  <link rel="icon" href="data:," />
+  <style>:root{--bg:#05080a;--ink:#eef4f6;--ink-dim:#e8f1f4ad;--ink-faint:#e8f1f461;--line:#dcecf038;--cyan:#8ef2f7;--amber:#f4b266;--font-sans:"Helvetica Neue", "SF Pro Display", "Avenir Next", ui-sans-serif, system-ui, -apple-system, sans-serif;--font-mono:"SF Mono", ui-monospace, Menlo, Consolas, monospace}html,body{background:var(--bg);height:100%;color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;touch-action:none;margin:0;overflow:hidden}#app,#app canvas{width:100%;height:100%;display:block;position:fixed;inset:0}#ui{z-index:20;pointer-events:none;position:fixed;inset:0}#boot-screen{z-index:40;color:var(--ink);background:radial-gradient(at 50% 45%,#0c171c 0%,#05080a 72%);flex-direction:column;justify-content:center;align-items:center;gap:22px;transition:opacity .7s,visibility .7s;display:flex;position:fixed;inset:0}#boot-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}.boot-title{letter-spacing:.44em;text-indent:.44em;text-transform:uppercase;color:var(--ink);margin:0;font-size:clamp(18px,2.6vw,30px);font-weight:200}.boot-track{background:#dcecf029;width:min(260px,68vw);height:1px;position:relative;overflow:hidden}.boot-bar{background:linear-gradient(90deg,#8ef2f773,#f4b266d9);width:4%;transition:width .18s ease-out;position:absolute;inset:0 auto 0 0}.boot-status{font-family:var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:0;font-size:11px}#boot-error{z-index:50;text-align:center;color:var(--ink);background:#05080a;flex-direction:column;justify-content:center;align-items:center;padding:32px;display:none;position:fixed;inset:0}#boot-error.visible{display:flex}#boot-error h1{letter-spacing:.36em;text-transform:uppercase;margin:0 0 18px;font-size:clamp(18px,2.4vw,26px);font-weight:200}#boot-error p{max-width:460px;color:var(--ink-dim);margin:0 0 10px;font-size:14px;line-height:1.65}#boot-error code{font-family:var(--font-mono);color:var(--amber);font-size:12px}@media (prefers-reduced-motion:reduce){#boot-screen,.boot-bar{transition:none!important}}</style>
+  <script type="module" crossorigin src="./assets/index-CaaM3s6L.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="ui"></div>
+
+  <div id="boot-screen" role="status" aria-live="polite" aria-label="Loading scene">
+    <p class="boot-title">THE LAST UNLINKED</p>
+    <div class="boot-track" aria-hidden="true"><div class="boot-bar" id="boot-bar"></div></div>
+    <p class="boot-status" id="boot-status">Initializing renderer</p>
+  </div>
+
+  <div id="boot-error" role="alert" aria-live="assertive">
+    <h1>Graphics Unavailable</h1>
+    <p>This experience requires WebGPU or WebGL2 hardware graphics to render Landing Deck 74.</p>
+    <p id="boot-error-detail">Neither WebGPU nor WebGL2 could be initialized in this browser.</p>
+    <p>Enable hardware acceleration or open the page in a current version of Chrome, Edge, Safari, or Firefox.</p>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var isPlainShot = params.has('shot') && !params.has('ui');
+      var screenEl = document.getElementById('boot-screen');
+      var barEl = document.getElementById('boot-bar');
+      var statusEl = document.getElementById('boot-status');
+      var errorEl = document.getElementById('boot-error');
+      var errorDetailEl = document.getElementById('boot-error-detail');
+
+      if (isPlainShot && screenEl) {
+        screenEl.style.display = 'none';
+      }
+
+      var totalExpected = 0;
+      var totalLoaded = 0;
+      var filesStarted = 0;
+      var filesDone = 0;
+      var finished = false;
+      var lastLabel = 'Initializing renderer';
+
+      function renderProgress() {
+        if (finished || isPlainShot || !barEl || !statusEl) return;
+        var bytePct = totalExpected > 0 ? Math.min(1, totalLoaded / totalExpected) : 0;
+        var countPct = filesStarted > 0 ? Math.min(1, filesDone / Math.max(filesStarted, 6)) : 0;
+        var pct = Math.max(0.06, Math.min(0.96, bytePct > 0 ? bytePct * 0.85 + countPct * 0.15 : countPct * 0.9));
+        barEl.style.width = Math.round(pct * 100) + '%';
+        var mb = totalLoaded > 104857 ? ' · ' + (totalLoaded / 1048576).toFixed(1) + ' MB' : '';
+        statusEl.textContent = lastLabel + ' · ' + Math.round(pct * 100) + '%' + mb;
+      }
+
+      function labelForUrl(url) {
+        if (url.indexOf('/models/') !== -1) return 'Loading deck & figures';
+        if (url.indexOf('/city/') !== -1) return 'Loading skyline surfaces';
+        if (url.indexOf('/audio/') !== -1) return 'Loading spatial sound';
+        return 'Preparing scene';
+      }
+
+      function failBoot(msg) {
+        if (screenEl) screenEl.classList.add('hidden');
+        if (errorDetailEl && msg) errorDetailEl.textContent = String(msg);
+        if (errorEl) errorEl.classList.add('visible');
+      }
+
+      // Check GPU availability before module boot (only show fallback if truly neither works)
+      var hasWebGPU = typeof navigator !== 'undefined' && 'gpu' in navigator;
+      var hasWebGL2 = false;
+      try {
+        var testCanvas = document.createElement('canvas');
+        hasWebGL2 = Boolean(testCanvas.getContext('webgl2'));
+      } catch (_) {
+        hasWebGL2 = false;
+      }
+      if (!hasWebGPU && !hasWebGL2) {
+        failBoot('Your browser reported no WebGPU adapter and no WebGL2 context.');
+      }
+
+      window.addEventListener('unhandledrejection', function (ev) {
+        if (finished) return;
+        var reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : '';
+        if (/webgpu|webgl|context|adapter|renderer/i.test(reason)) {
+          failBoot(reason);
+        }
+      });
+      window.addEventListener('error', function (ev) {
+        if (finished) return;
+        var msg = ev && ev.message ? String(ev.message) : '';
+        if (/webgpu|webgl|context|adapter|renderer/i.test(msg)) {
+          failBoot(msg);
+        }
+      });
+
+      // Track real asset download bytes during startup without buffering or altering responses
+      var origFetch = window.fetch ? window.fetch.bind(window) : null;
+      if (origFetch && !isPlainShot) {
+        window.fetch = function (input, init) {
+          var url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+          var track = /\.(glb|webp|ktx2|ogg|m4a)(\?|$)/i.test(url);
+          if (!track || finished) return origFetch(input, init);
+          filesStarted++;
+          lastLabel = labelForUrl(url);
+          renderProgress();
+          return origFetch(input, init).then(function (res) {
+            if (!res || !res.ok) {
+              filesDone++;
+              renderProgress();
+              return res;
+            }
+            var cl = Number(res.headers && res.headers.get ? res.headers.get('content-length') : 0);
+            if (cl > 0) totalExpected += cl;
+            if (res.body && typeof TransformStream === 'function') {
+              try {
+                var ts = new TransformStream({
+                  transform: function (chunk, controller) {
+                    if (chunk && chunk.byteLength) {
+                      totalLoaded += chunk.byteLength;
+                      renderProgress();
+                    }
+                    controller.enqueue(chunk);
+                  },
+                  flush: function () {
+                    filesDone++;
+                    renderProgress();
+                  },
+                });
+                return new Response(res.body.pipeThrough(ts), {
+                  status: res.status,
+                  statusText: res.statusText,
+                  headers: res.headers,
+                });
+              } catch (_) {
+                filesDone++;
+                if (cl > 0) totalLoaded += cl;
+                renderProgress();
+                return res;
+              }
+            }
+            filesDone++;
+            if (cl > 0) totalLoaded += cl;
+            renderProgress();
+            return res;
+          }, function (err) {
+            filesDone++;
+            renderProgress();
+            throw err;
+          });
+        };
+      }
+
+      window.__boot = {
+        setStatus: function (label, pct) {
+          if (finished || isPlainShot) return;
+          if (label) lastLabel = label;
+          if (typeof pct === 'number' && barEl) {
+            barEl.style.width = Math.round(Math.max(0, Math.min(1, pct)) * 100) + '%';
+          }
+          if (statusEl) statusEl.textContent = lastLabel;
+        },
+        finish: function () {
+          finished = true;
+          if (origFetch) window.fetch = origFetch;
+          if (barEl) barEl.style.width = '100%';
+          if (statusEl) statusEl.textContent = 'Ready';
+          if (screenEl) screenEl.classList.add('hidden');
+        },
+        fail: failBoot,
+        getStats: function () {
+          return { totalExpected: totalExpected, totalLoaded: totalLoaded, filesStarted: filesStarted, filesDone: filesDone, finished: finished };
+        },
+      };
+    })();
+  </script>
+</body>
+</html>

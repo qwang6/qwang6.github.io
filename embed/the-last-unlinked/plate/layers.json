@@ -1,0 +1,334 @@
+{
+  "plateWidth": 2688,
+  "plateHeight": 1512,
+  "atlasWidth": 3960,
+  "atlasHeight": 3632,
+  "atlasQuality": 92,
+  "heroQuality": 90,
+  "padPx": 104,
+  "layers": {
+    "1": {
+      "id": 1,
+      "name": "left_towers",
+      "near": false,
+      "sky": false,
+      "plateRect": [
+        0,
+        0,
+        688,
+        1412
+      ],
+      "atlasRect": [
+        1723,
+        8,
+        614,
+        1259
+      ],
+      "scale": 0.89199
+    },
+    "2": {
+      "id": 2,
+      "name": "left_far",
+      "near": false,
+      "sky": false,
+      "plateRect": [
+        567,
+        211,
+        406,
+        867
+      ],
+      "atlasRect": [
+        1787,
+        2368,
+        326,
+        696
+      ],
+      "scale": 0.80279
+    },
+    "3": {
+      "id": 3,
+      "name": "left_neon",
+      "near": false,
+      "sky": false,
+      "plateRect": [
+        441,
+        0,
+        376,
+        1096
+      ],
+      "atlasRect": [
+        991,
+        1365,
+        335,
+        978
+      ],
+      "scale": 0.89199
+    },
+    "4": {
+      "id": 4,
+      "name": "big_tower",
+      "near": false,
+      "sky": false,
+      "plateRect": [
+        767,
+        0,
+        798,
+        1512
+      ],
+      "atlasRect": [
+        8,
+        8,
+        712,
+        1349
+      ],
+      "scale": 0.89199
+    },
+    "5": {
+      "id": 5,
+      "name": "mid_a",
+      "near": false,
+      "sky": false,
+      "plateRect": [
+        1290,
+        0,
+        467,
+        1407
+      ],
+      "atlasRect": [
+        2345,
+        8,
+        417,
+        1255
+      ],
+      "scale": 0.89199
+    },
+    "6": {
+      "id": 6,
+      "name": "mid_b",
+      "near": false,
+      "sky": false,
+      "plateRect": [
+        1541,
+        123,
+        304,
+        906
+      ],
+      "atlasRect": [
+        3292,
+        1365,
+        271,
+        808
+      ],
+      "scale": 0.89199
+    },
+    "7": {
+      "id": 7,
+      "name": "neon_right",
+      "near": false,
+      "sky": false,
+      "plateRect": [
+        1905,
+        0,
+        551,
+        1512
+      ],
+      "atlasRect": [
+        728,
+        8,
+        491,
+        1349
+      ],
+      "scale": 0.89199
+    },
+    "8": {
+      "id": 8,
+      "name": "right_hero",
+      "near": false,
+      "sky": false,
+      "plateRect": [
+        2141,
+        0,
+        547,
+        1512
+      ],
+      "atlasRect": [
+        1227,
+        8,
+        488,
+        1349
+      ],
+      "scale": 0.89199
+    },
+    "9": {
+      "id": 9,
+      "name": "overpass",
+      "near": false,
+      "sky": false,
+      "plateRect": [
+        1260,
+        640,
+        1177,
+        872
+      ],
+      "atlasRect": [
+        8,
+        2368,
+        1050,
+        778
+      ],
+      "scale": 0.89199
+    },
+    "10": {
+      "id": 10,
+      "name": "highway",
+      "near": false,
+      "sky": false,
+      "plateRect": [
+        1324,
+        666,
+        799,
+        846
+      ],
+      "atlasRect": [
+        1066,
+        2368,
+        713,
+        755
+      ],
+      "scale": 0.89199
+    },
+    "11": {
+      "id": 11,
+      "name": "upper_bridge",
+      "near": false,
+      "sky": false,
+      "plateRect": [
+        1273,
+        232,
+        981,
+        325
+      ],
+      "atlasRect": [
+        1215,
+        3154,
+        875,
+        290
+      ],
+      "scale": 0.89199
+    },
+    "12": {
+      "id": 12,
+      "name": "far_skyline",
+      "near": false,
+      "sky": false,
+      "plateRect": [
+        0,
+        0,
+        2688,
+        1512
+      ],
+      "atlasRect": [
+        1726,
+        1365,
+        1558,
+        877
+      ],
+      "scale": 0.57979
+    },
+    "13": {
+      "id": 13,
+      "name": "sky",
+      "near": false,
+      "sky": true,
+      "plateRect": [
+        0,
+        0,
+        2688,
+        1050
+      ],
+      "atlasRect": [
+        8,
+        3154,
+        1199,
+        468
+      ],
+      "scale": 0.44599
+    },
+    "14": {
+      "id": 14,
+      "name": "deck",
+      "near": true,
+      "sky": false,
+      "plateRect": [
+        0,
+        173,
+        1390,
+        1339
+      ],
+      "atlasRect": [
+        2770,
+        8,
+        1178,
+        1135
+      ],
+      "scale": 0.84739
+    },
+    "15": {
+      "id": 15,
+      "name": "railing",
+      "near": true,
+      "sky": false,
+      "plateRect": [
+        163,
+        873,
+        1173,
+        639
+      ],
+      "atlasRect": [
+        2121,
+        2368,
+        994,
+        541
+      ],
+      "scale": 0.84739
+    },
+    "16": {
+      "id": 16,
+      "name": "column",
+      "near": true,
+      "sky": false,
+      "plateRect": [
+        0,
+        214,
+        431,
+        1042
+      ],
+      "atlasRect": [
+        1334,
+        1365,
+        384,
+        929
+      ],
+      "scale": 0.89199
+    },
+    "17": {
+      "id": 17,
+      "name": "canopy",
+      "near": true,
+      "sky": false,
+      "plateRect": [
+        0,
+        0,
+        1214,
+        1239
+      ],
+      "atlasRect": [
+        8,
+        1365,
+        975,
+        995
+      ],
+      "scale": 0.80279
+    }
+  }
+}

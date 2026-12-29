@@ -1,1 +1,0 @@
-import{j as t}from"./motion-B6F7te5A.js";import"./router-CrfKQVCa.js";import{I as r}from"./Interactive3DLab-DqkoDds-.js";import"./index-C16OHQ_B.js";import"./rocket-aZolYpD1.js";function p(){return t.jsx(r,{full:!0})}export{p as default};

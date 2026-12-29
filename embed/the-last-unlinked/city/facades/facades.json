@@ -1,0 +1,60 @@
+{
+  "width": 2048,
+  "height": 1024,
+  "maskWidth": 1024,
+  "maskHeight": 512,
+  "quality": 88,
+  "slices": [
+    {
+      "id": 0,
+      "name": "slab_1",
+      "file": "facade_0_slab_1.webp",
+      "maskFile": "mask_0_slab_1.webp",
+      "kind": "wall",
+      "widthM": 82.0,
+      "heightM": 44.0,
+      "bytes": 463210
+    },
+    {
+      "id": 1,
+      "name": "slab_2",
+      "file": "facade_1_slab_2.webp",
+      "maskFile": "mask_1_slab_2.webp",
+      "kind": "wall",
+      "widthM": 78.0,
+      "heightM": 42.0,
+      "bytes": 353730
+    },
+    {
+      "id": 2,
+      "name": "flats_21",
+      "file": "facade_2_flats_21.webp",
+      "maskFile": "mask_2_flats_21.webp",
+      "kind": "wall",
+      "widthM": 80.0,
+      "heightM": 42.0,
+      "bytes": 308504
+    },
+    {
+      "id": 3,
+      "name": "mech_11",
+      "file": "facade_3_mech_11.webp",
+      "maskFile": "mask_3_mech_11.webp",
+      "kind": "mech",
+      "widthM": 76.0,
+      "heightM": 42.0,
+      "bytes": 256362
+    },
+    {
+      "id": 4,
+      "name": "mech_12",
+      "file": "facade_4_mech_12.webp",
+      "maskFile": "mask_4_mech_12.webp",
+      "kind": "mech",
+      "widthM": 74.0,
+      "heightM": 42.0,
+      "bytes": 251902
+    }
+  ],
+  "totalBytes": 1633708
+}
