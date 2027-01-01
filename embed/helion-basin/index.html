@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Helion Basin</title>
+  <meta name="description" content="Fly across the solar fields of Helion Basin or walk among its mirrors.">
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-B3rg015C.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Des0FxQQ.css">
+</head>
+<body>
+  <div id="load" role="status"><div>
+    <svg viewBox="0 0 76 36" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <path d="M1 32H75M13 32 26 4h9L22 32m9 0 10-22h8L39 32m9 0 7-15h6l-7 15"/>
+    </svg>
+    Helion Basin<div id="bar"><i></i></div>
+  </div></div>
+  <footer id="ui">
+    <div class="label">
+      <h1>Helion Basin</h1>
+      <div id="keys">Drag to rotate <b>·</b> Scroll to zoom <b>·</b> WASD to move <b>·</b> Q / E for altitude</div>
+      <div id="touch">Drag to rotate · Pinch to zoom · Two fingers to move</div>
+    </div>
+    <div id="lens" role="group" aria-label="Camera zoom">
+      <span id="detail"></span>
+      <button id="out" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="ratio" aria-label="Reset zoom" title="Reset zoom (0)">1×</button>
+      <button id="in" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+    <div class="tools">
+      <button id="enter" class="pill" title="Explore basin (F)">Explore basin <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <div class="route" hidden>
+        <select aria-label="Jump to a location" id="place"></select>
+        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <button id="mode" class="pill" hidden title="Switch between flying and walking (G)">Walk</button>
+      <button id="home" aria-label="Reset view" title="Reset view (R)">
+        <svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.7 6"/></svg>
+      </button>
+      <button id="play" aria-label="Pause" title="Play or pause (Space)">
+        <svg viewBox="0 0 24 24"><path class="stop" d="M8 5v14M16 5v14"/><path class="go" d="m7 4 12 8-12 8Z"/></svg>
+      </button>
+      <button id="full" aria-label="Full screen" title="Full screen">
+        <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      </button>
+    </div>
+  </footer>
+  <div id="lift" hidden><button aria-label="Rise" data-code="KeyE">↑</button><button aria-label="Descend" data-code="KeyQ">↓</button></div>
+  <div id="notice" role="status"></div>
+</body>
+</html>
